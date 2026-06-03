@@ -1,0 +1,203 @@
+/* Reset e fonte retro */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Container da calculadora */
+.calculadora {
+    background: #2a2a2a;
+    border: 8px solid #1a1a1a;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 
+        0 0 0 4px #3a3a3a,
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        inset 0 2px 10px rgba(255, 255, 255, 0.1);
+    max-width: 400px;
+    width: 100%;
+}
+
+/* Título */
+h1 {
+    color: #00ff00;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 30px;
+    text-shadow: 
+        0 0 10px #00ff00,
+        0 0 20px #00ff00,
+        0 0 30px #00ff00;
+    letter-spacing: 3px;
+    animation: blink 2s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+/* Display/Tela LCD */
+.display {
+    background: #9eb3a0;
+    border: 4px solid #1a1a1a;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Labels */
+label {
+    display: block;
+    color: #00ff00;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Inputs */
+input[type="number"] {
+    width: 100%;
+    background: #1a1a1a;
+    border: 3px solid #444;
+    border-radius: 5px;
+    padding: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 18px;
+    color: #00ff00;
+    margin-bottom: 20px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: #00ff00;
+    box-shadow: 
+        inset 0 2px 5px rgba(0, 0, 0, 0.5),
+        0 0 10px #00ff00;
+}
+
+input[type="number"]::placeholder {
+    color: #006600;
+}
+
+/* Botão */
+button {
+    width: 100%;
+    background: linear-gradient(180deg, #ff6b6b 0%, #cc5555 100%);
+    border: 4px solid #1a1a1a;
+    border-radius: 10px;
+    padding: 15px;
+    font-family: 'Courier New', monospace;
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 
+        0 5px 0 #8b3a3a,
+        0 8px 15px rgba(0, 0, 0, 0.4);
+    transition: all 0.1s;
+    letter-spacing: 2px;
+}
+
+button:hover {
+    background: linear-gradient(180deg, #ff7b7b 0%, #dd6565 100%);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 7px 0 #8b3a3a,
+        0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: 
+        0 2px 0 #8b3a3a,
+        0 3px 5px rgba(0, 0, 0, 0.4);
+}
+
+/* Resultados */
+#resultado, #classificacao {
+    background: #1a1a1a;
+    border: 3px solid #444;
+    border-radius: 5px;
+    padding: 15px;
+    margin-top: 20px;
+    font-size: 18px;
+    color: #00ff00;
+    text-align: center;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 0 5px #00ff00;
+}
+
+#classificacao {
+    font-weight: bold;
+    font-size: 20px;
+    color: #ffff00;
+    text-shadow: 0 0 10px #ffff00;
+}
+
+/* Efeito de scanlines (linhas de TV antiga) */
+.calculadora::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.1) 2px,
+        rgba(0, 0, 0, 0.1) 4px
+    );
+    pointer-events: none;
+    border-radius: 20px;
+}
+
+/* Detalhes decorativos */
+.calculadora::after {
+    content: '◉ REC';
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    color: #ff0000;
+    font-size: 12px;
+    animation: blink-rec 1s infinite;
+}
+
+@keyframes blink-rec {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+    .calculadora {
+        padding: 25px;
+    }
+    
+    h1 {
+        font-size: 22px;
+    }
+}
